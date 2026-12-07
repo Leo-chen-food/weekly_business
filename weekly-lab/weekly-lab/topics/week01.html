@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 1 週：先天還是後天？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#15171c;--mut:#566072;--line:#e1e4ed;--pan:#f3f5fb;--blue:#2145d6;--blue2:#8fa2ec;--band:#2145d6;--coral:#e2432d;--gold:#c98f00;--gold2:#e8c770;--ok:#0f8a4f;--bad:#c62f22;--myth:#fbf1d6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f121a;--ink:#eceef4;--mut:#a3aabb;--line:#2a3040;--pan:#161a25;--blue:#8098ff;--blue2:#4b5aa0;--band:#16215a;--coral:#ff7d69;--gold:#f3c24f;--gold2:#8f7433;--ok:#4fd18c;--bad:#ff8a7a;--myth:#2e2814}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1.08}
+h2{font-size:clamp(22px,3vw,30px)}
+h3{font-size:19px}
+p{margin:0 0 1em}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+header p{margin:0;max-width:40em;color:#dde4ff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:0 max(5vw,16px);max-width:none}
+nav a{flex:none;display:flex;align-items:center;gap:6px;min-height:50px;padding:0 14px;color:var(--mut);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--coral)}
+nav a .lk{font-size:13px;color:var(--mut)}
+.view{display:none}
+.view.on{display:block}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+.scene{width:100%;height:auto;display:block}
+.homes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.home{border-top:4px solid;padding-top:8px;font-size:14px;line-height:1.5}
+.home b{display:block;font-size:15px}
+.read{max-width:780px}
+.read h2{margin-top:1.6em}
+.callout{background:var(--pan);border-left:4px solid var(--blue);padding:14px 18px;margin:1.2em 0;border-radius:0 8px 8px 0}
+.callout.warn{border-left-color:var(--gold)}
+.formula{font-size:18px;font-weight:700;color:var(--blue);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
+.sec{margin-top:40px}
+label.ctl{display:block;margin:0 0 10px}
+.ctl .row{display:flex;justify-content:space-between;gap:8px;font-weight:500}
+output,.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;color:var(--blue)}
+input[type=range]{width:100%;height:40px;accent-color:var(--blue);margin:0}
+select,input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.note{font-size:13px;color:var(--mut);line-height:1.5}
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;height:230px;border-bottom:2px solid var(--ink);padding:0 6px}
+.tcol{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.tbar{width:min(84px,72%);border-radius:6px 6px 0 0;transition:height .35s ease}
+.tnum{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.spread{font-size:18px;margin:12px 0 0}
+.bars .b{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:10px 0}
+.track{position:relative;height:28px;background:var(--line);border-radius:4px}
+.fill{height:100%;border-radius:4px;transition:width .4s ease}
+.exp{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--ink)}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.est div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.est span{display:block;font-size:13px;color:var(--mut);line-height:1.4}
+.est strong{font-size:clamp(22px,3vw,28px);font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.pie{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.legend div{display:flex;gap:8px;align-items:center;font-size:14px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.fig{position:relative;min-height:260px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Noto Sans TC",sans-serif}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-weight:700;color:var(--mut)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+.tasks{padding-left:1.3em}
+.tasks li{margin-bottom:10px}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.q legend{font-weight:700;padding:0 4px;font-size:17px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer}
+.opt:hover{background:var(--pan)}
+.opt input{width:20px;height:20px;margin-top:5px;flex:none;accent-color:var(--blue)}
+.qbar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#qmsg{color:var(--bad);font-weight:500}
+.score{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.big{font-family:"Noto Serif TC",serif;font-size:clamp(60px,9vw,92px);font-weight:900;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dots i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:#fff}
+.rv{border:1px solid var(--line);border-left:6px solid;border-radius:10px;padding:14px 18px;margin-bottom:14px}
+.rv.ok{border-left-color:var(--ok)}
+.rv.no{border-left-color:var(--bad)}
+.rv h3{font-family:inherit;font-size:17px}
+.ans{font-size:15px;margin-bottom:8px}
+.ans .y{color:var(--bad);font-weight:700}
+.ans .c{color:var(--ok);font-weight:700}
+.myth{background:var(--myth);padding:10px 12px;border-radius:8px;margin-top:8px;font-size:15px}
+.lock{text-align:center;padding:48px 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card p{flex:1;margin:0;color:var(--mut);font-size:15px}
+.st{font-size:14px;min-height:1.4em;color:var(--mut)}
+@media(max-width:780px){.top,.grid2,.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bars .b{grid-template-columns:6.2em minmax(0,1fr) 3em}.est{grid-template-columns:minmax(0,1fr)}.est div{display:flex;justify-content:space-between;align-items:center;gap:10px}table{font-size:13px}th,td{padding:6px 4px}.trip{height:190px}}
+@media(prefers-reduced-motion:reduce){.tbar,.fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<div>
+<h1>先天還是後天？</h1>
+<p>從紀錄片《三個一模一樣的陌生人》出發：先讀案例和觀念，再自己調整變因做雙胞胎實驗，最後用小測驗檢查自己懂了沒有。</p>
+</div>
+</div>
+</header>
+<nav aria-label="分頁"><div class="wrap">
+<a href="#learn" data-v="learn">自學</a>
+<a href="#lab" data-v="lab">實驗</a>
+<a href="#quiz" data-v="quiz">測驗</a>
+<a href="#review" data-v="review">詳解與迷思 <span class="lk" id="lk">（交卷後開放）</span></a>
+<a href="#files" data-v="files">下載</a>
+</div></nav>
+
+<main>
+<section class="view band" id="v-learn"><div class="wrap">
+<div class="top">
+<div>
+<h2>一場被刻意安排的「重逢」</h2>
+<p>1980 年，19 歲的 Bobby Shafran 到紐約一所社區大學報到，校園裡的人都把他當成前一年的學生 Eddy Galland。兩人見面後發現：長相一模一樣、同一天生日、都是被領養的。新聞報導後，第三個人 David Kellman 也出現了。他們是一出生就被分送到三個家庭的同卵三胞胎。</p>
+<p>三個家庭的條件截然不同。後來他們才知道，分開安置並非巧合，而且有一個研究團隊從小就在追蹤他們。</p>
+</div>
+<div>
+<svg class="scene" id="scene" viewBox="0 0 640 420" role="img" aria-label="一條 DNA 雙股螺旋分出三條路，通往三個不同顏色的房子"></svg>
+<div class="homes">
+<div class="home" style="border-color:var(--blue)"><b>Bobby</b>醫師家庭，經濟優渥；父親忙碌、和孩子不親</div>
+<div class="home" style="border-color:var(--gold)"><b>Eddy</b>教師家庭；父親嚴格、講規矩</div>
+<div class="home" style="border-color:var(--coral)"><b>David</b>勞工家庭；父親樂觀開朗</div>
+</div>
+</div>
+</div>
+
+<div class="read">
+<h2>研究背後發生了什麼</h2>
+<p>負責安置的是紐約的 Louise Wise Services 領養機構。在顧問精神科醫師 Viola Bernard 的主張下，機構把雙胞胎分送到不同家庭；兒童精神科醫師 Peter Neubauer 主持的研究團隊則長期到這些家庭觀察、測驗、拍攝孩子的成長。養父母只知道這是一項關於領養兒童發展的研究，並不知道孩子還有手足。</p>
+<p>Neubauer 最後沒有發表研究結果。資料交給耶魯大學保存，封存到 2066 年才會公開。因此，這個研究到底發現了什麼，至今沒有人知道。</p>
+<div class="callout warn"><b>先記住一件事：</b>這三兄弟是一個「個案」。個案可以引發問題，但不能回答「基因和環境哪個比較重要」。要回答這個問題，需要大量樣本和統計方法，也就是你等一下要在實驗頁做的事。</div>
+
+<h2>觀念一：先天與後天不是二選一</h2>
+<p>「先天」指基因帶來的影響，「後天」指成長環境、教養、教育、人際關係與各種隨機經驗。幾乎所有人類特質，例如身高、智力測驗分數、個性、學業表現，都同時受到兩者影響。研究者真正問的是：<b>在一群人之中，大家的差異有多少可以歸因於基因差異、多少可以歸因於環境差異？</b></p>
+
+<h2>觀念二：雙胞胎研究的邏輯</h2>
+<p>同卵雙胞胎來自同一個受精卵，DNA 序列幾乎完全相同；異卵雙胞胎和一般兄弟姊妹一樣，平均共享約一半的分離基因。比較這兩種雙胞胎的相似程度，就能推估基因的影響：</p>
+<ul>
+<li>同卵和異卵都在同一個家庭長大，同卵卻明顯更像，差異多半來自基因。</li>
+<li>同卵雙胞胎被分開撫養，仍然很像，這份相似主要來自基因，因為他們不共享家庭環境。</li>
+</ul>
+<p>這正是 Neubauer 想利用的研究設計，只是他用了不該用的方式取得樣本。</p>
+
+<h2>觀念三：遺傳率與 ACE 模型</h2>
+<p>行為遺傳學把一項特質在族群中的總變異拆成三部分：</p>
+<ul>
+<li><b>A 遺傳（h²）</b>：基因差異造成的變異。</li>
+<li><b>C 共享環境（c²）</b>：讓同一家庭孩子彼此相像的環境，例如家庭經濟、教養方式。</li>
+<li><b>E 非共享環境（e²）</b>：每個人獨有的經驗，例如不同的朋友、意外事件，也包含測量誤差。</li>
+</ul>
+<p>三者相加為 100%。在同住家庭中，同卵雙胞胎的相關約為 h² + c²，異卵約為 ½h² + c²，於是可以用 Falconer 公式估計遺傳率：</p>
+<p class="formula">h² ≈ 2 ×（r同卵 − r異卵）</p>
+<div class="callout"><b>遺傳率是族群統計量，不是個人比例。</b>「智力遺傳率 50%」不代表你的智力有一半來自基因，而是在該研究族群中，人與人之間的差異約有一半和基因差異有關。環境改變時，遺傳率本身也會改變。</div>
+
+<h2>觀念四：分開長大，不等於環境完全不同</h2>
+<p>領養機構會篩選養父母，所以被分開的雙胞胎，家庭條件可能比想像中接近，這叫做<b>選擇性安置</b>。若忽略它，雙胞胎因環境相似而產生的相像，會被誤算成基因的作用，讓遺傳率被高估。這是一個典型的<b>干擾變項</b>。</p>
+
+<h2>觀念五：研究倫理</h2>
+<p>這個案例最常被拿來討論的，是研究倫理。今天的研究必須遵守幾項基本原則：</p>
+<ul>
+<li><b>知情同意</b>：受試者要清楚知道研究目的、程序與風險，並可隨時退出。1947 年的紐倫堡守則就已強調自願同意。</li>
+<li><b>尊重自主、行善不傷害、公平正義</b>：1979 年美國《貝爾蒙報告》提出的三大原則。</li>
+<li><b>倫理審查</b>：研究計畫需先經過倫理審查委員會（IRB）同意才能執行。</li>
+</ul>
+<p>這三兄弟與他們的家庭從未真正同意參與，也被剝奪了知道彼此存在的權利。科學問題再重要，也不能用這樣的代價換取答案。</p>
+<div class="btns"><button type="button" data-go="lab">讀完了，去做實驗</button></div>
+</div>
+</div></section>
+
+<section class="view band" id="v-lab"><div class="wrap">
+<h2>實驗一：同一組基因，三個家</h2>
+<p>三兄弟的基因相同，只有家庭環境不同。調整「遺傳影響」和三個家庭的環境，看看三人的模擬分數會差多少。</p>
+<div class="grid2">
+<div class="panel">
+<label class="ctl"><span class="row">遺傳影響 h²<output id="o-th">60%</output></span><input type="range" id="th" min="0" max="90" step="5" value="60"></label>
+<label class="ctl"><span class="row">醫師家庭的環境<output id="o-e0">+0.5</output></span><input type="range" id="e0" min="-2" max="2" step="0.5" value="0.5"></label>
+<label class="ctl"><span class="row">教師家庭的環境<output id="o-e1">+1.0</output></span><input type="range" id="e1" min="-2" max="2" step="0.5" value="1"></label>
+<label class="ctl"><span class="row">勞工家庭的環境<output id="o-e2">-1.0</output></span><input type="range" id="e2" min="-2" max="2" step="0.5" value="-1"></label>
+<p class="note">環境值 −2 到 +2，代表對這項特質不利到有利的程度。這是教學用的模擬數值，不是三兄弟的真實資料，真實資料仍在封存中。</p>
+</div>
+<div>
+<div class="trip" id="trip"></div>
+<div class="homes">
+<div class="home" style="border-color:var(--blue)"><b>Bobby</b>醫師家庭</div>
+<div class="home" style="border-color:var(--gold)"><b>Eddy</b>教師家庭</div>
+<div class="home" style="border-color:var(--coral)"><b>David</b>勞工家庭</div>
+</div>
+<p class="spread" id="spread"></p>
+</div>
+</div>
+
+<div class="sec">
+<h2>實驗二：雙胞胎研究模擬器</h2>
+<p>設定「真實世界」的基因與環境影響，再收集同卵、異卵雙胞胎的資料，看看研究者能不能把設定值估計回來。</p>
+<div class="grid2">
+<div>
+<div class="panel">
+<label class="ctl"><span class="row">特質</span>
+<select id="preset">
+<option value="custom">自訂</option>
+<option value="80,5">身高（約 h² 80%、c² 5%）</option>
+<option value="50,20" selected>認知能力（約 h² 50%、c² 20%）</option>
+<option value="45,5">外向性（約 h² 45%、c² 5%）</option>
+<option value="60,20">學業成績（約 h² 60%、c² 20%）</option>
+</select></label>
+<label class="ctl"><span class="row">遺傳 h²<output id="o-h">50%</output></span><input type="range" id="h" min="0" max="100" step="5" value="50"></label>
+<label class="ctl"><span class="row">共享環境 c²<output id="o-c">20%</output></span><input type="range" id="c" min="0" max="100" step="5" value="20"></label>
+<p class="ctl"><span class="row">非共享環境 e²（自動計算）<output id="o-e">30%</output></span></p>
+<label class="ctl"><span class="row">選擇性安置<output id="o-sp">40%</output></span><input type="range" id="sp" min="0" max="80" step="10" value="40"></label>
+<label class="ctl"><span class="row">每組樣本數（對）</span>
+<select id="n"><option>10</option><option>30</option><option>100</option><option>300</option><option selected>1000</option></select></label>
+<div class="btns"><button type="button" id="run">收集資料</button><button type="button" class="ghost" id="clr">清除紀錄</button></div>
+<p class="note">特質的數值是教學用的約略值，實際研究估計會因樣本、年齡與國家而不同。</p>
+</div>
+<div class="pie" style="margin-top:18px">
+<svg id="pie" viewBox="0 0 160 160" width="120" height="120" role="img" aria-label="變異來源圓餅圖"></svg>
+<div class="legend">
+<b style="font-size:15px">目前設定的變異來源</b>
+<div><span class="sw" style="background:var(--blue)"></span>遺傳 A <span class="num" id="lg-a"></span></div>
+<div><span class="sw" style="background:var(--gold)"></span>共享環境 C <span class="num" id="lg-c"></span></div>
+<div><span class="sw" style="background:var(--coral)"></span>非共享環境 E <span class="num" id="lg-e"></span></div>
+</div>
+</div>
+</div>
+<div>
+<h3>這次收集到的雙胞胎相關</h3>
+<div class="bars" id="bars"></div>
+<p class="note">長條是觀察到的相關係數 r，黑色直線是依設定算出的理論值。</p>
+<div class="est" id="est"></div>
+<h3>分開長大的同卵雙胞胎</h3>
+<div class="fig"><svg id="sc" role="img" aria-label="分開長大的同卵雙胞胎分數散布圖"></svg></div>
+</div>
+</div>
+
+<div class="sec grid2">
+<div>
+<h3>探究任務</h3>
+<ol class="tasks">
+<li>把 h² 調成 0、c² 調成 60，選擇性安置設為 0。分開長大的同卵雙胞胎還相像嗎？為什麼？</li>
+<li>設定 h² 50%、c² 30%，把選擇性安置從 0 調到 60%，各收集一次。「分開同卵」估計的遺傳率偏離設定值多少？</li>
+<li>Falconer 估計和分開同卵估計，哪一個會被選擇性安置影響？從公式說明原因。</li>
+<li>樣本數 10 和 1000 各跑三次，估計值穩定嗎？只有一組三胞胎，能推論出什麼？</li>
+</ol>
+</div>
+<div>
+<h3>實驗紀錄</h3>
+<div class="scroll"><table id="log"><thead><tr><th>次</th><th>特質</th><th>h²</th><th>c²</th><th>安置</th><th>樣本</th><th>同卵同住</th><th>同卵分開</th><th>異卵同住</th><th>異卵分開</th><th>Falconer</th><th>分開估計</th></tr></thead><tbody></tbody></table></div>
+<div class="btns"><button type="button" class="ghost" id="csv">下載實驗紀錄 CSV</button><button type="button" class="ghost" id="csvc">複製實驗紀錄</button></div>
+<p class="st" id="csvst"></p>
+</div>
+</div>
+<div class="btns"><button type="button" data-go="quiz">做完實驗，去測驗</button></div>
+</div>
+</div></section>
+
+<section class="view band" id="v-quiz"><div class="wrap read">
+<h2>小測驗</h2>
+<p>共 10 題單選題，每題 10 分。全部作答後交卷，才能看到詳解與常見迷思。</p>
+<form id="qf"></form>
+<div class="qbar"><span id="qprog"></span><span id="qmsg"></span><button type="button" id="submit">交卷</button></div>
+</div></section>
+
+<section class="view band" id="v-review"><div class="wrap read" id="rv"></div></section>
+
+<section class="view band" id="v-files"><div class="wrap">
+<h2>下載題目、詳解與分數</h2>
+<div style="max-width:420px"><label class="ctl"><span class="row">姓名（會印在成績單上）</span><input type="text" id="name" autocomplete="name" placeholder="例如：王小明"></label></div>
+<div class="cards">
+<div class="card"><h3>題目卷</h3><p>10 題測驗題目與選項，不含答案，可給同學練習。</p><div class="btns"><button type="button" data-dl="paper">下載</button><button type="button" class="ghost" data-cp="paper">複製</button></div><p class="st" data-st="paper"></p></div>
+<div class="card"><h3>詳解與迷思</h3><p>每題的正確答案、你的作答、詳解與常見迷思。</p><div class="btns"><button type="button" data-dl="key">下載</button><button type="button" class="ghost" data-cp="key">複製</button></div><p class="st" data-st="key"></p></div>
+<div class="card"><h3>成績單</h3><p>姓名、作答時間、總分與每題對錯。</p><div class="btns"><button type="button" data-dl="score">下載</button><button type="button" class="ghost" data-cp="score">複製</button></div><p class="st" data-st="score"></p></div>
+</div>
+<p class="note" style="margin-top:16px">詳解與成績單在交卷後才能取得。</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const Q=[
+{q:"同卵雙胞胎（例如這組三胞胎）彼此共享的 DNA 序列比例大約是多少？",o:["約 100%","約 50%","約 25%","約 75%"],a:0,x:"同卵雙胞胎或多胞胎來自同一個受精卵分裂，DNA 序列幾乎完全相同；異卵雙胞胎和一般兄弟姊妹一樣，平均共享約 50% 的分離基因。",m:"「基因幾乎相同，人生就會一樣。」同卵雙胞胎的身高、個性、健康仍常有差異，環境、隨機經驗與基因表現的調控都會造成不同。"},
+{q:"某研究估計一項特質的遺傳率為 50%，正確的解讀是？",o:["每個人的這項特質，一半來自基因、一半來自環境","在這個研究族群中，人與人之間這項特質的差異，約有一半可歸因於基因差異","父母有這項特質時，子女有 50% 的機率也會有","這項特質有一半無法透過環境改變"],a:1,x:"遺傳率描述的是族群中「變異的來源」，不是單一個人身上的比例；換一個族群或環境，遺傳率也可能不同。",m:"把遺傳率套用到個人身上。遺傳率是族群統計量，無法告訴你某一個人的特質有多少來自基因。"},
+{q:"在模擬器中設定 h² = 50%、c² = 20%，且沒有選擇性安置。「分開長大的同卵雙胞胎」相關理論上約是多少？",o:["0.70","0.50","0.20","0.25"],a:1,x:"分開長大的同卵雙胞胎只共享基因、不共享家庭環境，所以相關約等於 h² = 0.50；同住的同卵雙胞胎共享基因和家庭環境，相關約為 h² + c² = 0.70。",m:"以為同卵雙胞胎的相關一定是 h² + c²。把雙胞胎分開撫養，正是為了拿掉共享環境這一塊。"},
+{q:"若領養機構傾向把雙胞胎安置到條件相似的家庭（選擇性安置），用分開長大的同卵雙胞胎估計遺傳率會怎樣？",o:["高估","低估","不受影響","變成 0"],a:0,x:"家庭環境相似時，雙胞胎的相像有一部分其實來自環境，卻被算成基因的作用，所以估計值偏高。模擬器中的理論值是 h² + c² × 安置程度。",m:"「分開長大」不等於「環境完全不同」。同一家機構篩選過的養父母，條件可能比想像中接近，這是干擾變項。"},
+{q:"同住家庭中，同卵雙胞胎相關 0.80、異卵雙胞胎相關 0.50。依 Falconer 公式，遺傳率約為？",o:["0.30","0.60","0.80","0.50"],a:1,x:"h² = 2 ×（0.80 − 0.50）= 0.60；共享環境 c² = 2 × 0.50 − 0.80 = 0.20；剩下的 0.20 是非共享環境與測量誤差。",m:"直接把同卵雙胞胎的相關 0.80 當成遺傳率，忽略了同住的雙胞胎也共享家庭環境。"},
+{q:"Neubauer 的雙胞胎研究最受批評的倫理問題是？",o:["樣本數太少","研究經費來源不明","沒有取得養父母與孩子的知情同意，並隱瞞孩子有手足的事實","研究使用了問卷"],a:2,x:"受試者不知道研究的真正目的，也不知道孩子有雙胞胎手足，無法真正自願參與或退出。現代研究必須取得知情同意，並經倫理審查委員會（IRB）審查。",m:"「當時沒有違法，所以沒問題。」1947 年的紐倫堡守則早已強調自願同意；合法和合乎倫理並不相同。"},
+{q:"「這三兄弟成年後個性差很多，所以後天比較重要。」這個推論最大的問題是？",o:["一組三胞胎是個案，樣本太小，無法推論到整個族群","三胞胎的基因其實不同","個性無法被測量","後天影響只存在於兒童期"],a:0,x:"單一個案容易受隨機事件影響，也無法分辨是哪個環境因素造成差異。在實驗二把樣本數調到 10，就能看到估計值跳動得很厲害。",m:"用印象深刻的個案取代統計證據。紀錄片很動人，但不是研究結論。"},
+{q:"身高的遺傳率很高（約 80%）。下列說法何者正確？",o:["改善營養也無法讓族群平均身高增加","遺傳率高代表環境介入沒有效果","遺傳率高不代表無法改變，例如營養改善後許多國家的平均身高明顯上升","每個人的身高有 80% 由父母決定"],a:2,x:"遺傳率說明的是「在目前環境下」個別差異的來源。當整體環境改變，例如營養普遍變好，族群的平均值仍可以大幅移動。",m:"「高遺傳率就是命中註定。」遺傳率高低和能不能改變是兩回事。"},
+{q:"在實驗二中，h² 不變、把共享環境 c² 調高，「同卵同住」和「同卵分開」兩組相關的差距會？",o:["變大","變小","不變","先變大後變小"],a:0,x:"沒有選擇性安置時，同卵同住約為 h² + c²，同卵分開約為 h²，兩者差距剛好就是 c²，所以 c² 越大，差距越大。",m:"以為家庭環境對同卵雙胞胎不起作用，因為「反正基因都一樣」。"},
+{q:"Neubauer 研究的原始資料目前的狀態是？",o:["已發表在國際期刊","存放在耶魯大學，封存到 2066 年","已全部銷毀","只公開給受試者家屬"],a:1,x:"Neubauer 生前決定不發表結果，資料交由耶魯大學保存並封存到 2066 年；部分當事人經過爭取，也只拿到少量且經過刪節的紀錄。",m:"「封存代表結果很驚人。」封存主要是因為爭議與隱私，不代表結果支持先天或後天哪一方。"}
+];
+const L="ABCD";
+let ans=Array(Q.length).fill(-1),done=false,doneAt=null;
+const views=["learn","lab","quiz","review","files"];
+const show=()=>{let v=location.hash.slice(1);if(!views.includes(v))v="learn";$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$$("nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===v?"page":"false"));};
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)location.hash=b.dataset.go});
+
+const sc=$("#scene");
+{
+let s="";
+s+=`<ellipse cx="320" cy="392" rx="300" ry="18" fill="var(--pan)"/>`;
+const pts=(ph)=>{let d="";for(let i=0;i<=60;i++){const y=30+i*6,x=110+38*Math.sin(i/60*Math.PI*4+ph);d+=(i?"L":"M")+x.toFixed(1)+" "+y}return d};
+for(let i=0;i<=24;i++){const y=30+i*15,t=(y-30)/360*Math.PI*4;const x1=110+38*Math.sin(t),x2=110+38*Math.sin(t+Math.PI);s+=`<line x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>`}
+s+=`<path d="${pts(0)}" fill="none" stroke="var(--blue)" stroke-width="9" stroke-linecap="round"/><path d="${pts(Math.PI)}" fill="none" stroke="var(--blue2)" stroke-width="9" stroke-linecap="round"/>`;
+const H=[[70,"var(--blue)","#14309e"],[200,"var(--gold)","#8f6600"],[330,"var(--coral)","#a32a19"]];
+H.forEach(([y,c])=>{s+=`<path d="M160 210 C 260 210, 300 ${y}, 420 ${y}" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`});
+H.forEach(([y,c,rf],i)=>{const x=440,w=150-i*12,h=72;s+=`<ellipse cx="${x+w/2}" cy="${y+h/2+6}" rx="${w/2+12}" ry="7" fill="var(--line)"/>`;s+=`<rect x="${x}" y="${y-h/2+14}" width="${w}" height="${h-14}" rx="3" fill="${c}"/>`;s+=`<rect x="${x+w*.62}" y="${y-h/2+14}" width="${w*.38}" height="${h-14}" fill="#000" opacity=".12"/>`;s+=`<path d="M${x-10} ${y-h/2+16} L${x+w/2} ${y-h/2-24} L${x+w+10} ${y-h/2+16} Z" fill="${rf}"/>`;s+=`<rect x="${x+w*.18}" y="${y+2}" width="18" height="${h/2-8}" rx="2" fill="var(--bg)"/>`;s+=`<rect x="${x+w*.55}" y="${y-8}" width="22" height="18" rx="2" fill="var(--bg)" opacity=".9"/>`});
+s+=`<circle cx="160" cy="210" r="10" fill="var(--bg)" stroke="var(--blue)" stroke-width="5"/>`;
+sc.innerHTML=s;
+}
+
+const tv=()=>({h:+$("#th").value/100,e:[0,1,2].map(i=>+$("#e"+i).value)});
+const sgn=v=>(v>0?"+":"")+v.toFixed(1);
+const trip=()=>{const {h,e}=tv();$("#o-th").textContent=Math.round(h*100)+"%";e.forEach((v,i)=>$("#o-e"+i).textContent=sgn(v));const g=.6,cols=["var(--blue)","var(--gold)","var(--coral)"];const sc2=e.map(v=>100+15*(Math.sqrt(h)*g+Math.sqrt(1-h)*v));$("#trip").innerHTML=sc2.map((v,i)=>`<div class="tcol"><span class="tnum">${v.toFixed(0)}</span><div class="tbar" style="height:${Math.max(2,(v-60)/80*85)}%;background:${cols[i]}"></div></div>`).join("");const sp=Math.max(...sc2)-Math.min(...sc2);$("#spread").innerHTML=`三人分數最大差距：<span class="num">${sp.toFixed(0)} 分</span>${h>=.75?"，基因影響大，家庭差很多分數仍接近。":h<=.25?"，基因影響小，差距幾乎由家庭環境決定。":"。"}`};
+["#th","#e0","#e1","#e2"].forEach(s=>$(s).addEventListener("input",trip));
+trip();
+
+const nz=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const corr=(a,b)=>{const n=a.length;let ma=0,mb=0;for(let i=0;i<n;i++){ma+=a[i];mb+=b[i]}ma/=n;mb/=n;let sab=0,sa=0,sb=0;for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb;sab+=x*y;sa+=x*x;sb+=y*y}return sa&&sb?sab/Math.sqrt(sa*sb):0};
+const sim=(h,c,sp,n,mz,tog)=>{const e=Math.max(0,1-h-c),A=[],B=[];for(let i=0;i<n;i++){const g1=nz(),g2=mz?g1:.5*g1+Math.sqrt(.75)*nz();const c1=nz(),c2=tog?c1:sp*c1+Math.sqrt(1-sp*sp)*nz();A.push(Math.sqrt(h)*g1+Math.sqrt(c)*c1+Math.sqrt(e)*nz());B.push(Math.sqrt(h)*g2+Math.sqrt(c)*c2+Math.sqrt(e)*nz())}return[A,B]};
+const pct=v=>Math.round(v*100)+"%";
+const set=()=>({h:+$("#h").value/100,c:+$("#c").value/100,sp:+$("#sp").value/100,n:+$("#n").value,t:$("#preset").selectedOptions[0].textContent.split("（")[0]});
+const arc=(a0,a1)=>{const p=a=>[80+70*Math.sin(a),80-70*Math.cos(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return`M80 80 L${x0.toFixed(2)} ${y0.toFixed(2)} A70 70 0 ${a1-a0>Math.PI?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`};
+const pie=()=>{const {h,c}=set(),e=Math.max(0,1-h-c);const parts=[[h,"var(--blue)"],[c,"var(--gold)"],[e,"var(--coral)"]];let a=0,s="";parts.forEach(([v,col])=>{if(v<=0)return;if(v>=.999){s+=`<circle cx="80" cy="80" r="70" fill="${col}"/>`;return}const b=a+v*Math.PI*2;s+=`<path d="${arc(a,b)}" fill="${col}" stroke="var(--bg)" stroke-width="2"/>`;a=b});$("#pie").innerHTML=s;$("#lg-a").textContent=pct(h);$("#lg-c").textContent=pct(c);$("#lg-e").textContent=pct(e);$("#o-h").textContent=pct(h);$("#o-c").textContent=pct(c);$("#o-e").textContent=pct(e);$("#o-sp").textContent=pct(set().sp)};
+$("#h").addEventListener("input",()=>{if(+$("#h").value+ +$("#c").value>100)$("#c").value=100-$("#h").value;$("#preset").value="custom";pie()});
+$("#c").addEventListener("input",()=>{if(+$("#h").value+ +$("#c").value>100)$("#h").value=100-$("#c").value;$("#preset").value="custom";pie()});
+$("#sp").addEventListener("input",pie);
+$("#preset").addEventListener("change",()=>{const v=$("#preset").value;if(v!=="custom"){const [h,c]=v.split(",");$("#h").value=h;$("#c").value=c}pie()});
+
+let runs=[],last=null;
+const run=()=>{const p=set();const g={};[["mzt",1,1],["mza",1,0],["dzt",0,1],["dza",0,0]].forEach(([k,mz,tog])=>{const [A,B]=sim(p.h,p.c,p.sp,p.n,mz,tog);g[k]=corr(A,B);if(k==="mza")p.pts=[A,B]});p.r=g;p.fal=2*(g.mzt-g.dzt);p.apart=g.mza;last=p;runs.push(p);render()};
+const G=[["mzt","同卵・同住","var(--blue)",p=>p.h+p.c],["mza","同卵・分開","var(--blue2)",p=>p.h+p.c*p.sp],["dzt","異卵・同住","var(--gold)",p=>.5*p.h+p.c],["dza","異卵・分開","var(--gold2)",p=>.5*p.h+p.c*p.sp]];
+const render=()=>{const p=last;if(!p)return;$("#bars").innerHTML=G.map(([k,nm,col,ex])=>`<div class="b"><span>${nm}</span><div class="track"><div class="fill" style="width:${Math.max(0,Math.min(1,p.r[k]))*100}%;background:${col}"></div><span class="exp" style="left:${Math.min(1,ex(p))*100}%"></span></div><span class="val">${p.r[k].toFixed(2)}</span></div>`).join("");$("#est").innerHTML=`<div><span>設定的遺傳率</span><strong>${pct(p.h)}</strong></div><div><span>Falconer 估計</span><strong>${pct(p.fal)}</strong></div><div><span>分開同卵估計</span><strong>${pct(p.apart)}</strong></div>`;$("#log tbody").innerHTML=runs.map((r,i)=>`<tr><td>${i+1}</td><td>${r.t}</td><td>${pct(r.h)}</td><td>${pct(r.c)}</td><td>${pct(r.sp)}</td><td>${r.n}</td><td>${r.r.mzt.toFixed(2)}</td><td>${r.r.mza.toFixed(2)}</td><td>${r.r.dzt.toFixed(2)}</td><td>${r.r.dza.toFixed(2)}</td><td>${pct(r.fal)}</td><td>${pct(r.apart)}</td></tr>`).reverse().join("");scatter()};
+const svg=$("#sc");
+const scatter=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||!last)return;const m={l:46,r:12,t:12,b:42};const X=v=>m.l+(Math.max(-3,Math.min(3,v))+3)/6*(W-m.l-m.r),Y=v=>H-m.b-(Math.max(-3,Math.min(3,v))+3)/6*(H-m.t-m.b);let s="";[-2,0,2].forEach(t=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><line y1="${Y(t)}" y2="${Y(t)}" x1="${m.l}" x2="${W-m.r}" stroke="var(--line)"/><text x="${X(t)}" y="${H-m.b+18}" text-anchor="middle" font-size="13" fill="var(--mut)">${t}</text><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${t}</text>`});s+=`<line x1="${X(-3)}" y1="${Y(-3)}" x2="${X(3)}" y2="${Y(3)}" stroke="var(--mut)" stroke-dasharray="5 5"/>`;const [A,B]=last.pts;const k=Math.min(A.length,400);for(let i=0;i<k;i++)s+=`<circle cx="${X(A[i]).toFixed(1)}" cy="${Y(B[i]).toFixed(1)}" r="${k>150?3:4.5}" fill="var(--blue)" fill-opacity=".5"/>`;s+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle" font-size="13" fill="var(--mut)">雙胞胎甲的分數（標準分數）</text><text transform="translate(14 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="var(--mut)">雙胞胎乙的分數</text><text x="${m.l+10}" y="${m.t+20}" font-size="15" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">r = ${last.r.mza.toFixed(2)}</text>`;svg.innerHTML=s};
+const ro=new ResizeObserver(scatter);ro.observe(svg);
+$("#run").addEventListener("click",run);
+$("#clr").addEventListener("click",()=>{runs=[];$("#log tbody").innerHTML=""});
+pie();
+$("#sp").value=0;pie();run();$("#sp").value=40;pie();run();
+
+const csv=()=>"﻿次,特質,h²,c²,選擇性安置,樣本數,同卵同住r,同卵分開r,異卵同住r,異卵分開r,Falconer估計h²,分開同卵估計h²\n"+runs.map((r,i)=>[i+1,r.t,r.h,r.c,r.sp,r.n,r.r.mzt.toFixed(3),r.r.mza.toFixed(3),r.r.dzt.toFixed(3),r.r.dza.toFixed(3),r.fal.toFixed(3),r.apart.toFixed(3)].join(",")).join("\n");
+
+const qf=$("#qf");
+qf.innerHTML=Q.map((q,i)=>`<fieldset class="q"><legend>${i+1}. ${q.q}</legend>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" id="q${i}o${j}" value="${j}"><span>${L[j]}. ${o}</span></label>`).join("")}</fieldset>`).join("");
+const prog=()=>{const k=ans.filter(v=>v>=0).length;$("#qprog").innerHTML=done?`已交卷，得分 <span class="num">${score()}</span>`:`已作答 <span class="num">${k} / ${Q.length}</span>`};
+qf.addEventListener("change",e=>{const m=e.target.name.match(/q(\d+)/);if(m){ans[+m[1]]=+e.target.value;$("#qmsg").textContent="";prog()}});
+const right=()=>ans.filter((v,i)=>v===Q[i].a).length;
+const score=()=>right()*10;
+const stamp=d=>`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+$("#submit").addEventListener("click",()=>{if(done){retake();return}const miss=ans.map((v,i)=>v<0?i+1:0).filter(Boolean);if(miss.length){$("#qmsg").textContent=`還有第 ${miss.join("、")} 題沒作答`;return}done=true;doneAt=new Date();$$("#qf input").forEach(x=>x.disabled=true);$("#submit").textContent="重新作答";$("#lk").textContent="";prog();review();location.hash="review"});
+const retake=()=>{ans=ans.map(()=>-1);done=false;doneAt=null;$$("#qf input").forEach(x=>{x.disabled=false;x.checked=false});$("#submit").textContent="交卷";$("#lk").textContent="（交卷後開放）";prog();review();location.hash="quiz"};
+const review=()=>{const rv=$("#rv");if(!done){rv.innerHTML=`<div class="lock panel"><h2>完成測驗後才會開放</h2><p>先到「測驗」作答並交卷，這裡會顯示你的分數、每題詳解與常見迷思。</p><div class="btns" style="justify-content:center"><button type="button" data-go="quiz">前往測驗</button></div></div>`;return}const k=right();rv.innerHTML=`<div class="score"><div class="big">${score()}</div><div><h2 style="margin:0">答對 ${k} 題，共 ${Q.length} 題</h2><p class="note" style="margin:0">交卷時間 ${stamp(doneAt)}</p><div class="dots">${Q.map((q,i)=>`<i style="background:${ans[i]===q.a?"var(--ok)":"var(--bad)"}">${i+1}</i>`).join("")}</div></div></div>`+Q.map((q,i)=>{const ok=ans[i]===q.a;return`<div class="rv ${ok?"ok":"no"}"><h3>${i+1}. ${q.q}</h3><div class="ans">${ok?`<span class="c">答對了：${L[q.a]}. ${q.o[q.a]}</span>`:`你的答案：<span class="y">${L[ans[i]]}. ${q.o[ans[i]]}</span><br>正確答案：<span class="c">${L[q.a]}. ${q.o[q.a]}</span>`}</div><p style="margin:0">${q.x}</p><div class="myth"><b>常見迷思：</b>${q.m}</div></div>`}).join("")+`<div class="btns"><button type="button" id="rt" class="ghost">重新作答</button><button type="button" data-go="files">下載詳解與成績單</button></div>`;$("#rt").addEventListener("click",retake)};
+prog();review();
+
+const nm=()=>$("#name").value.trim()||"（未填姓名）";
+const T={
+paper:()=>"先天還是後天？小測驗　題目卷\n姓名：＿＿＿＿＿＿　日期：＿＿＿＿＿＿\n\n"+Q.map((q,i)=>`${i+1}. ${q.q}\n`+q.o.map((o,j)=>`   (${L[j]}) ${o}`).join("\n")).join("\n\n")+"\n",
+key:()=>done?"先天還是後天？小測驗　詳解與迷思\n\n"+Q.map((q,i)=>`${i+1}. ${q.q}\n正確答案：(${L[q.a]}) ${q.o[q.a]}\n你的答案：(${L[ans[i]]}) ${q.o[ans[i]]}　${ans[i]===q.a?"○ 答對":"× 答錯"}\n詳解：${q.x}\n常見迷思：${q.m}`).join("\n\n")+"\n":null,
+score:()=>done?`先天還是後天？小測驗　成績單\n\n姓名：${nm()}\n交卷時間：${stamp(doneAt)}\n總分：${score()} / 100\n答對題數：${right()} / ${Q.length}\n\n`+Q.map((q,i)=>`第 ${String(i+1).padStart(2," ")} 題　${ans[i]===q.a?"○":"×"}　作答 ${L[ans[i]]}　正解 ${L[q.a]}`).join("\n")+"\n":null
+};
+const FN={paper:"先天後天-題目卷.txt",key:"先天後天-詳解.txt",score:"先天後天-成績單.txt"};
+const st=(k,m)=>{$(`[data-st="${k}"]`).textContent=m};
+const save=(name,text,mime)=>{const u=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)};
+$$("[data-dl]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.dl,t=T[k]();if(!t){st(k,"請先完成測驗並交卷。");return}save(FN[k],"\ufeff"+t,"text/plain;charset=utf-8");st(k,"已下載。")}));
+$$("[data-cp]").forEach(b=>b.addEventListener("click",async()=>{const k=b.dataset.cp,t=T[k]();if(!t){st(k,"請先完成測驗並交卷。");return}try{await navigator.clipboard.writeText(t);st(k,"已複製，可貼到記事本或 Word。")}catch(e){st(k,"無法複製，請改用下載。")}}));
+$("#csv").addEventListener("click",()=>{save("雙胞胎實驗紀錄.csv",csv(),"text/csv;charset=utf-8");$("#csvst").textContent="已下載。"});
+$("#csvc").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(csv().slice(1));$("#csvst").textContent="已複製，可貼到 Excel。"}catch(e){$("#csvst").textContent="無法複製。"}});
+show();
+}
+</script>
+</body>
+</html>
